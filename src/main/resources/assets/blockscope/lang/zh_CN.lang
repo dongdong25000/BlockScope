@@ -1,0 +1,6 @@
+key.categories.blockscope=方块视界
+key.blockscope.open_gui=打开方块视界界面
+key.blockscope.toggle=开关透视
+key.blockscope.next_mode=切换透视模式
+key.blockscope.pick_crosshair=拾取准星所指方块
+key.blockscope.pick_held=拾取手持方块

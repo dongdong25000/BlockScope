@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.blockscope'
+version = '1.0.0'
+base { archivesName = 'BlockScope-1.7.10' }
+
+sourceCompatibility = JavaVersion.VERSION_1_8
+targetCompatibility = JavaVersion.VERSION_1_8
+
+repositories {
+    // Fully offline build: all dependencies come from libs/dev
+}
+
+dependencies {
+    compileOnly fileTree(dir: 'libs/dev', include: '*.jar')
+}
+
+sourceSets {
+    harness {
+        java.srcDir 'src/harness/java'
+        compileClasspath = sourceSets.main.output + sourceSets.main.compileClasspath
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 8
+    options.compilerArgs << '-Xlint:none'
+}
+
+compileHarnessJava.dependsOn compileJava
+
+jar {
+    archiveVersion = '1.0.0'
+    from('LICENSE')
+    manifest {
+        attributes(
+            'Manifest-Version': '1.0',
+            'FMLCorePlugin': 'com.blockscope.core.BlockScopeCorePlugin',
+            'FMLCorePluginContainsFMLMod': 'true',
+            'Implementation-Title': 'BlockScope',
+            'Implementation-Version': project.version
+        )
+    }
+}
+
+task harnessJar(type: Jar) {
+    archiveBaseName = 'BlockScopeTestHarness'
+    archiveVersion = '1.0.0'
+    from sourceSets.harness.output
+}
+
+build.dependsOn harnessJar

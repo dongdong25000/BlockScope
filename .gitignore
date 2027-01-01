@@ -1,0 +1,12 @@
+.gradle/
+build/
+.ref/
+libs/
+dev-test/run-*/
+dev-test/server-dl/
+dev-test/crops/
+dev-test/tmp/
+dev-test/results/*.log
+*.tmp
+__pycache__/
+*.pyc

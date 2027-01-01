@@ -1,0 +1,6 @@
+key.categories.blockscope=BlockScope
+key.blockscope.open_gui=Open BlockScope GUI
+key.blockscope.toggle=Toggle X-Ray
+key.blockscope.next_mode=Cycle X-Ray Mode
+key.blockscope.pick_crosshair=Pick Targeted Block
+key.blockscope.pick_held=Pick Held Block

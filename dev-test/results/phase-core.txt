@@ -1,0 +1,128 @@
+===== PHASE core START =====
+initial settings: enabled=false mode=OUTLINE range=64 profile=默认配置
+db stats: blocks=1345 variants=1480 mods=2 lang=en_US zhEntries=4903 enEntries=5053 warnings=0
+mod counts: {minecraft=170, nevermine=1175}
+xray at startup: enabled=false settings.enabled=false
+PASS default: xray disabled on first install (settings.enabled == false)
+PASS default: xray runtime disabled
+PASS coremod: core xray ready
+PASS coremod: RenderBlocks.renderBlockByRenderType hooked
+PASS coremod: Block.shouldSideBeRendered hooked
+PASS coremod: TileEntityRendererDispatcher.renderTileEntity hooked
+coremod lastFailure: 
+PASS db: block count >= 1000 (1345)
+PASS db: minecraft:stone present
+PASS db: minecraft:diamond_ore present
+PASS db: minecraft:wool present
+PASS db: diamond_ore id == 56
+PASS db: diamond_ore registry full name
+PASS db: diamond_ore modId == minecraft
+PASS db: zh name of diamond_ore available (钻石矿石)
+PASS db: en name of diamond_ore available (Diamond Ore)
+PASS db: zh name of stone available (石头)
+names: stone zh=石头 en=Stone current=Stone | diamond zh=钻石矿石 en=Diamond Ore
+PASS search[zh under en_US]: '钻石' finds diamond_ore
+PASS search[zh under en_US]: '钻石矿石' finds diamond_ore
+PASS search[en under en_US]: 'diamond' finds diamond_ore
+PASS search[en under en_US]: 'DIAMOND ORE' case-insensitive
+PASS search: full registry 'minecraft:diamond_ore' finds diamond_ore
+PASS search: mod id 'minecraft' finds diamond_ore
+PASS search: numeric block id '56' finds diamond_ore
+PASS search: metadata '0' (name/registry scope) does not crash and matches via all scope
+PASS search: nonexistent token finds nothing
+PASS search scope name: '钻石矿石' finds diamond_ore
+PASS search scope name: 'minecraft' not in name scope
+PASS search scope registry: 'diamond_ore' matches
+PASS db rebuilt in zh_CN: currentLang
+PASS search[zh under zh_CN]: '钻石' finds diamond_ore
+PASS search[en under zh_CN]: 'diamond' finds diamond_ore
+PASS search[zh under zh_CN]: '圆石' finds stone (石头)
+current name in zh_CN: diamond=Diamond Ore stone=Stone
+PASS db rebuilt back to en_US
+non-vanilla blocks: 1175, biggest mod: nevermine (1175)
+PASS non-vanilla mod blocks discovered without hardcoding (count 1175 > 100)
+PASS forge list sanity: minecraft mod has > 100 blocks
+PASS mod block with Chinese name found (nevermine:abyssalGlass=深渊玻璃)
+PASS mod block searchable by its Chinese name
+PASS mod block searchable by its registry name
+PASS mod block searchable by its English name (nevermine:abyssalGlass=AbyssalGlass)
+mod blocks: max enumerated variants=1 (nevermine:abyssalGlass), multi-variant found=false
+PASS mod blocks enumerated honestly via getSubBlocks (multi-variant found or single-variant modpack)
+PASS wool: variants enumerated >= 16 (16)
+PASS wool: variantsComplete
+PASS planks: variants enumerated >= 6 (6)
+stone: variants enumerated=1 complete=true (1.7.10 BlockStone does not override getSubBlocks)
+PASS stone: enumerated without fabricating metas (1)
+PASS diamond_ore: single variant
+PASS variant metas unique and in 0..15
+PASS wool meta 14 variant has item
+PASS wool meta 4 variant has item
+wool #14 names: zh=红色羊毛 en=Red Wool current=Red Wool
+PASS wool #14 has zh name
+PASS wool has no variant 16
+PASS no duplicate registry entries in db
+PASS selection: add parent -> allMetas
+PASS selection: parent state all == 2
+PASS selection: remove one variant -> explicit set without meta 4
+PASS selection: parent state partial == 1
+PASS selection: adding last missing variant promotes back to allMetas
+PASS selection: parent state all again == 2
+PASS selection: toggleParent on all removes entry
+PASS selection: parent state none == 0
+PASS selection: single variant creates explicit entry
+PASS selection: disabled entry does not match index
+PASS selection index: matches enabled variant
+PASS selection index: disabled entry not matched
+PASS selection: single entry index count == 1
+PASS selection: explicit partial -> toggleParent promotes to whole block
+PASS favorites: wool favorited
+PASS favorites: favorite does not select block
+PASS favorites file separate from profiles dir
+PASS profiles: default profile exists
+PASS profiles: at least one profile listed
+PASS profiles: default profile has 7 default targets
+PASS profiles: directory is config/BlockScope/profiles
+PASS presets: create returns profile
+PASS presets: duplicate name rejected or returns existing without crash
+PASS presets: save returns true
+PASS presets: JSON file exists on disk (测试预设A.json)
+PASS presets: JSON human readable content contains name
+PASS presets: JSON contains mode/range/color/meta
+preset json size=589
+PASS presets: duplicate creates new name
+PASS presets: renamed
+PASS presets: old name gone after rename
+PASS presets: load restores explicit metas
+PASS presets: load restores color/flags
+PASS presets: missing block kept as unresolved entry
+PASS presets: unresolved entry has blockId -1
+PASS presets: corrupt file skipped, lastLoadFailures >= 1 (1)
+PASS presets: existing profiles survive corrupt file
+PASS presets: clean reload has no failures
+PASS presets: delete
+PASS presets: cannot delete last profile
+PASS config: unrelated file in config/BlockScope untouched
+PASS settings: validate clamps scanRange 9999 -> 512
+PASS settings: validate clamps scanRange -5 -> 8
+PASS settings: validate clamps outline width -> 6
+PASS settings: roundtrip save/load
+PASS xray: invalid mode rejected
+PASS xray: failed switch has error message
+PASS xray: enable OUTLINE succeeds
+PASS xray: switch to TRUEVIEW succeeds
+PASS xray: switch to XRAY succeeds (hooks ready)
+PASS xray: disable restores runtime hooks
+PASS xray: cycleMode order XRAY->OUTLINE->TRUEVIEW->XRAY
+key lang key.categories.blockscope -> BlockScope (gameLang=LanguageManager)
+PASS keybind lang: key.categories.blockscope localised (not raw key)
+key lang key.blockscope.open_gui -> Open BlockScope GUI (gameLang=LanguageManager)
+PASS keybind lang: key.blockscope.open_gui localised (not raw key)
+key lang key.blockscope.toggle -> Toggle X-Ray (gameLang=LanguageManager)
+PASS keybind lang: key.blockscope.toggle localised (not raw key)
+key lang key.blockscope.next_mode -> Cycle X-Ray Mode (gameLang=LanguageManager)
+PASS keybind lang: key.blockscope.next_mode localised (not raw key)
+key lang key.blockscope.pick_crosshair -> Pick Targeted Block (gameLang=LanguageManager)
+PASS keybind lang: key.blockscope.pick_crosshair localised (not raw key)
+key lang key.blockscope.pick_held -> Pick Held Block (gameLang=LanguageManager)
+PASS keybind lang: key.blockscope.pick_held localised (not raw key)
+===== PHASE core RESULT: PASS (failures=0, screenshots=0) =====

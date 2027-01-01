@@ -1,0 +1,157 @@
+===== PHASE world START =====
+Starting integrated world 'blockscope_test_world'
+world test: OUTLINE mode enabled to activate scanning (ok=true, enabled=true, mode=OUTLINE, hooks(renderBlocks=true, side=true, tesr=true), optifine=false)
+initial scan: hits=0, chunks=67, pending=0, passes=5, lastPass=1778us, total=14ms, rescans=1
+player block pos: -756,5,-1999 ; facing +Z (yaw=0 pitch=0)
+scene placed: targets, wall, wool#4/#14, chest, far ore at (-746,5,-1999)
+scan stats after scene: hits=5, chunks=67, pending=0, passes=11, lastPass=48us, total=26ms, rescans=2
+PASS scan: diamond ore placed at pz+5 found
+PASS scan: gold ore found
+PASS scan: iron ore found
+PASS scan: diamond ore meta 0 at py+1 found
+PASS scan: non-target wool not in hits before selecting
+PASS scan: non-target chest not in hits
+PASS scan: hits all within 3D range 64
+PASS scan: hit block ids/metas match world blocks
+PASS scan: cache has scanned chunks (passCount 11)
+PASS selection: wool explicit meta 4 added via toggleVariant
+PASS selection: wool parent state partial
+PASS scan: wool meta 4 hit found after selection
+PASS scan: wool meta 14 NOT hit (not selected)
+PASS scan: far ore inside default range 64 found
+scan range set to 8, criteria dirty
+PASS scan: range 8 excludes far ore at distance 10
+PASS scan: range 8 still includes diamond ore at distance 5
+PASS scan: range 8 - all hits within 8 blocks
+scan range set to 16, criteria dirty
+PASS scan: range 16 includes far ore at distance 10
+PASS scan: range 16 - all hits within 16 blocks
+onChunkUnload(-48,-125): hits 6 -> 1
+PASS scan: chunk unload drops cached hits for that chunk
+PASS scan: hit in unloaded chunk no longer reported
+PASS scan: hits restored after chunk re-enqueued
+scan stats before disable: hits=6, chunks=67, pending=0, passes=26, lastPass=50us, total=38ms, rescans=6
+PASS xray: disabled via controller
+PASS scan: cache cleared when xray disabled (hits=0, pending=0)
+PASS scan: reset reason mentions xray disabled (xray disabled)
+PASS xray: runtime hooks inactive when disabled
+PASS xray: overlay renders nothing when disabled (0)
+screenshot saved: screenshots/bs_world_mode_off.png
+PASS xray: outline mode enabled
+outline enabled, waiting for render and scan
+outline: hits=6, chunks=67, pending=0, passes=28, lastPass=1208us, total=42ms, rescans=7 render outline=6 trueview=0 fallback=0
+PASS mode B outline: hits repopulated after enabling
+PASS mode B outline: outline boxes were rendered (6)
+PASS mode B outline: true view pass not running
+PASS mode B outline: render hooks inactive (world not modified)
+screenshot saved: screenshots/bs_world_mode_outline.png
+PASS xray: trueview mode enabled
+trueview enabled, waiting for render
+trueview: outline=0 trueview=6 fallback=0 errors=0
+PASS mode C trueview: real block models rendered (6)
+PASS mode C trueview: no render failures for cube targets (0)
+PASS mode C trueview: cube targets need no outline fallback
+PASS mode C trueview: outline pass not running
+PASS mode C trueview: render hooks inactive
+screenshot saved: screenshots/bs_world_mode_trueview.png
+PASS xray: traditional xray enabled
+PASS mode A xray: runtime hooks active
+PASS mode A xray: overlay passes not running
+xray enabled, waiting for chunk rebuild: enabled=true, mode=XRAY, hooks(renderBlocks=true, side=true, tesr=true), optifine=false
+PASS mode A xray: still enabled after chunk rebuilds
+PASS mode A xray: overlay draws no vertical outlines
+PASS xray: invalid mode switch rejected while xray active
+PASS xray: state preserved after failed switch
+PASS xray: failed switch logged error
+screenshot saved: screenshots/bs_world_mode_xray.png
+PASS xray: disabled from mode A
+PASS mode A xray: hooks inactive after disable
+PASS scan: cache cleared after disabling mode A
+renderer state after disable: field_72768_k:len=10000,nonnull=10000,dirty=0 field_72765_l:len=10000,nonnull=10000,dirty=0 pendingRebuild=0
+chunkProvider=net.minecraft.client.multiplayer.ChunkProviderClient blank=net.minecraft.world.chunk.EmptyChunk@6954f50c@6954f50c hit@1001835e miss@6954f50c hitIsBlank=false missIsBlank=true
+chunk map class=net.minecraft.util.LongHashMap
+diag: loadedRenderers=9968 distinctLoadedCols=623 sampleCoords=-800,0,-2000 .. -816,240,-2016
+screenshot saved: screenshots/bs_world_xray_off_again.png
+PASS hooks(off): non-target block not skipped
+PASS hooks(off): forceRenderFace false
+PASS hooks(on): non-target stone skipped in ChunkCache
+PASS hooks(on): target diamond ore kept
+PASS hooks(on): target gold ore kept
+PASS hooks(on): wool meta 4 selected -> kept
+PASS hooks(on): wool meta 14 not selected -> skipped
+PASS hooks(on): forceRenderFace true for target
+PASS hooks(on): forceRenderFace false for non-target
+PASS hooks(on): chest tile entity found
+PASS hooks(on): non-target TESR skipped
+PASS hooks(on): null tile entity not skipped
+PASS hooks(on): null index skips (fail-safe hidden)
+PASS hooks(off): active flag cleared
+PASS picks: wool selected before pick tests
+PASS picks: wool removed
+PASS pick held: wool added with exact meta 14
+PASS pick held: duplicate not added again
+PASS pick held: second meta 4 added (explicit set {4,14}, not allMetas)
+non-block item for test: net.minecraft.item.Item@4c9e38 -> block=net.minecraft.block.BlockAir@4bf324f9
+PASS pick held: non-block item test skipped (stick item maps to block)
+PASS pick held: empty hand handled without crash
+PASS pick crosshair: wool meta 7 added with real metadata
+PASS pick crosshair: repeated pick does not duplicate
+PASS pick crosshair: null target handled without crash
+PASS pick crosshair: air target ignored
+PASS pick crosshair: already-selected whole block stays allMetas
+picks done, xray re-enabled for scan check: enabled=true, mode=OUTLINE, hooks(renderBlocks=true, side=true, tesr=true), optifine=false
+PASS scan: picked wool meta 4 found
+PASS scan: picked wool meta 14 found
+PASS scan: picked wool meta 7 found
+PASS scan: unpicked wool meta 5 not found
+PASS scan: perf passCount=36 lastPassUs=24 totalMs=51
+scan stats at pick check: hits=8, chunks=67, pending=0, passes=36, lastPass=24us, total=51ms, rescans=9
+key bind B dispatched (code=48), screen=GuiBlockScope
+PASS gui: opened by key bind (B)
+gui open: page=0 rows=1345
+screenshot saved: screenshots/bs_world_gui_all.png
+PASS gui: clicking search box focuses it
+PASS gui: typed Chinese query '钻石'
+gui search '钻石': rows=2
+PASS gui: search '钻石' lists diamond_ore
+PASS gui: search results are filtered (rows=2 < 50)
+PASS gui: search rows not empty
+screenshot saved: screenshots/bs_world_gui_search_zh.png
+PASS gui: backspace clears query
+PASS gui: typed query 'wool'
+PASS gui: search 'wool' finds minecraft:wool
+PASS gui: clicking row selects minecraft:wool in detail panel
+PASS gui: 3D preview initially off (2D icon)
+screenshot saved: screenshots/bs_world_gui_wool_2d.png
+PASS gui: clicking '3D 模型' enables 3D preview
+screenshot saved: screenshots/bs_world_gui_wool_3d.png
+PASS gui: pressing preview starts 3D drag
+PASS gui: dragging changes preview yaw (49.045376 -> 71.44537)
+PASS gui: releasing stops drag
+PASS gui: wool row present before expand
+gui: rows before expand=1 after=17
+PASS gui: clicking expand arrow lists metadata variants
+PASS gui: wool variant #4 row present
+PASS gui: clicking variant checkbox removes meta 4 from wool (explicit set)
+PASS gui: clicking variant checkbox again re-adds meta 4
+PASS gui: clicking variant row selects it for preview
+gui: rows after collapse=1
+screenshot saved: screenshots/bs_world_gui_variants.png
+gui: wool before parent toggle: allMetas=false metas=[14, 7, 4]
+PASS gui: clicking partial parent checkbox completes whole block (tri-state)
+PASS gui: clicking full parent checkbox removes target
+PASS gui: clicking empty parent checkbox adds whole block
+PASS gui: star toggles favorite (false -> true)
+PASS gui: favorite does not change selection
+PASS gui: nav click opens profiles page (page=4)
+screenshot saved: screenshots/bs_world_gui_profiles.png
+PASS gui: nav click opens settings page (page=5)
+screenshot saved: screenshots/bs_world_gui_settings.png
+PASS gui: settings xray toggle button changes controller state (true -> false)
+PASS gui: settings xray toggle button toggles back
+PASS gui: ESC closes GUI when no field focused
+PASS final: xray disabled
+final scan stats: hits=8, chunks=67, pending=0, passes=42, lastPass=26us, total=60ms, rescans=11 resets=11
+final render stats: outline=8 trueview=0
+PASS final: settings file saved
+===== PHASE world RESULT: PASS (failures=0, screenshots=12) =====
